@@ -1,0 +1,142 @@
+{
+  "name": "OrigamiModel",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the origami model"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the model"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "airplane",
+        "bird",
+        "tessellation",
+        "geometric",
+        "animal",
+        "custom"
+      ],
+      "description": "Category of origami"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "expert"
+      ],
+      "default": "beginner"
+    },
+    "crease_pattern": {
+      "type": "object",
+      "description": "Crease pattern data (vertices, edges, folds)",
+      "properties": {
+        "vertices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "creases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "type": "number"
+              },
+              "end": {
+                "type": "number"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "mountain",
+                  "valley",
+                  "border"
+                ]
+              },
+              "angle": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "fold_sequence": {
+      "type": "array",
+      "description": "Sequence of folding steps",
+      "items": {
+        "type": "object",
+        "properties": {
+          "step": {
+            "type": "number"
+          },
+          "crease_index": {
+            "type": "number"
+          },
+          "target_angle": {
+            "type": "number"
+          },
+          "duration": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "material_properties": {
+      "type": "object",
+      "properties": {
+        "thickness": {
+          "type": "number",
+          "default": 0.1,
+          "description": "Paper thickness in mm"
+        },
+        "stiffness": {
+          "type": "number",
+          "default": 0.5,
+          "description": "Paper stiffness coefficient"
+        },
+        "mass": {
+          "type": "number",
+          "default": 1.0,
+          "description": "Paper mass in grams"
+        }
+      }
+    },
+    "thumbnail_url": {
+      "type": "string",
+      "description": "Preview image URL"
+    },
+    "is_public": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the model is shared publicly"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Search tags"
+    }
+  },
+  "required": [
+    "name",
+    "category"
+  ]
+}
